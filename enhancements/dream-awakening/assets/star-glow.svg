@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="金色四芒星光">
+  <defs>
+    <radialGradient id="gold"><stop stop-color="#fff6d9"/><stop offset=".28" stop-color="#f5d29b"/><stop offset=".7" stop-color="#c68a47" stop-opacity=".58"/><stop offset="1" stop-color="#c68a47" stop-opacity="0"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <circle cx="80" cy="80" r="73" fill="url(#gold)" opacity=".34" filter="url(#soft)"/>
+  <path d="M80 4Q84 72 156 80Q84 84 80 156Q76 84 4 80Q76 76 80 4Z" fill="url(#gold)"/>
+  <circle cx="80" cy="80" r="8" fill="#fff1cd"/>
+</svg>
