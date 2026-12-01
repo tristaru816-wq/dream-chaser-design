@@ -1,7 +1,7 @@
 export const founderRevealConfig = Object.freeze({
   enabled: true,
-  triggerOnScroll: true,
-  triggerOnHover: true,
+  triggerOnScroll: false,
+  triggerOnHover: false,
   triggerOnTouch: true,
   triggerOnClick: true,
   triggerOnKeyboard: true,

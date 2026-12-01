@@ -6,7 +6,7 @@ const activeControllers = [];
 
 function canAnimate() {
   if (!cfg.enabled || (cfg.respectReducedMotion && matchMedia('(prefers-reduced-motion: reduce)').matches)) return false;
-  if (!('IntersectionObserver' in window) || !('AbortController' in window)) return false;
+  if (!('AbortController' in window) || (cfg.triggerOnScroll && !('IntersectionObserver' in window))) return false;
   if (!CSS.supports('clip-path', 'circle(50% at 50% 50%)')) return false;
   if (!CSS.supports('mask-image', 'radial-gradient(black, transparent)') && !CSS.supports('-webkit-mask-image', 'radial-gradient(black, transparent)')) return false;
   const sheet = [...document.styleSheets].some(sheet => sheet.href?.includes('/behind-the-dream/founder-reveal.css'));
@@ -79,6 +79,12 @@ function mount(stage, isMobile) {
     overlay.querySelector(`.${NS}-star`).addEventListener('error', cleanup, { once: true, signal });
     if (cfg.triggerOnClick || cfg.triggerOnTouch || cfg.triggerOnKeyboard) {
       overlay.querySelector('button').addEventListener('click', reveal, { signal });
+      // Deliberate click/tap on the founder glass also unveils it.
+      // Scroll/swipe gestures work normally and do not dispatch a click.
+      overlay.addEventListener('click', event => {
+        if (event.target.closest('button')) return;
+        reveal(event);
+      }, { signal });
     }
     if (cfg.triggerOnHover && !isMobile && matchMedia('(hover: hover)').matches) {
       stage.addEventListener('pointerenter', event => {

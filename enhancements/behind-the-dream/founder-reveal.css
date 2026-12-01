@@ -1,6 +1,6 @@
 /* DCD — BEHIND THE DREAM. Entirely scoped to injected overlay nodes. */
 .dcd-founder-fx-container { --dcd-founder-fx-time:1800ms; --dcd-founder-fx-origin-x:50%; --dcd-founder-fx-origin-y:50%; }
-.dcd-founder-fx-overlay { position:absolute;inset:0;z-index:20;isolation:isolate;overflow:hidden;pointer-events:none;display:grid;place-items:center;text-align:center;color:#f5e9d8;contain:paint; }
+.dcd-founder-fx-overlay { position:absolute;inset:0;z-index:20;isolation:isolate;overflow:hidden;pointer-events:auto;touch-action:pan-y;cursor:pointer;display:grid;place-items:center;text-align:center;color:#f5e9d8;contain:paint; }
 .dcd-founder-fx-glass {position:absolute;inset:0;background:radial-gradient(ellipse at 76% 22%,rgba(116,37,52,.34),transparent 54%),linear-gradient(130deg,rgba(7,6,9,.985),rgba(40,14,23,.96) 54%,rgba(8,7,10,.98));-webkit-mask-image:radial-gradient(ellipse 125% 115% at center,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 125% 115% at center,#000 70%,transparent 100%);}
 .dcd-founder-fx-glass::before {content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 15%,rgba(247,219,174,.09) 32%,transparent 39%,rgba(255,226,176,.035) 61%,transparent 70%);transform:translateX(-5%);}
 .dcd-founder-fx-ribbons {position:absolute;inset:0;background:url('./assets/golden-reveal.svg') center/cover no-repeat;opacity:.6;}
